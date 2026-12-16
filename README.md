@@ -1,0 +1,102 @@
+<img src="public/logo.svg" alt="Clima Mundo" width="72" height="72">
+
+# Clima Mundo
+
+Previsão do tempo para qualquer cidade do mundo. Ao abrir a home, o app pede a localização e mostra o clima de onde você está; também dá para buscar uma cidade pelo nome. O fundo é um céu desenhado em WebGL que muda com o tempo do lugar (sol, noite, nuvens, chuva, neve, neblina, tempestade), com painéis de vidro por cima.
+
+Os dados vêm da [Open-Meteo](https://open-meteo.com), que é gratuita e não exige chave de API.
+
+## Funcionalidades
+
+- Localização do navegador, com posição aproximada pelo IP enquanto a exata não chega
+- Busca de cidades com sugestões e navegação por teclado
+- Clima atual, próximas 24 horas e próximos 7 dias
+- Vento, umidade, índice UV, pressão, chuva do dia, nascer e pôr do sol
+- Unidades métricas (°C, km/h) ou imperiais (°F, mph)
+- Painel com 12 cidades do mundo na home
+- Layout responsivo
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components) e React 19
+- TypeScript
+- Tailwind CSS 4
+- GSAP para as animações de interface
+- WebGL puro para o céu (sem biblioteca 3D)
+- lucide-react para os ícones
+
+## Como rodar
+
+Precisa de Node.js 20 ou superior.
+
+```bash
+npm install
+npm run dev
+```
+
+A aplicação sobe em http://localhost:3000. A geolocalização do navegador só funciona em `localhost` ou HTTPS.
+
+```bash
+npm run build
+npm run start
+npm run lint
+```
+
+## Estrutura
+
+```
+src/
+├── app/
+│   ├── layout.tsx                 layout raiz, fontes e script inicial
+│   ├── page.tsx                   home
+│   ├── clima/                     página de previsão (page, loading, error)
+│   └── api/
+│       ├── cidades/route.ts       busca de cidades pelo nome
+│       └── localizacao/route.ts   nome do lugar e clima a partir de coordenadas ou IP
+├── components/
+│   ├── layout/                    cabeçalho e rodapé
+│   ├── motion/                    Sky (fundo), Reveal, AnimatedNumber, SetSky
+│   ├── search/                    campo de busca
+│   ├── ui/                        componentes genéricos
+│   └── weather/                   blocos de previsão
+├── hooks/
+├── config/
+└── lib/
+    ├── sky/                       shader, renderizador WebGL e parâmetros de cada clima
+    ├── weather/                   chamadas à API, tipos, formatação e códigos de clima
+    └── geolocation.ts, last-location.ts, ...
+```
+
+Todas as chamadas externas ficam em `lib/weather/api.ts` e só rodam no servidor. Componentes de cliente importam de `lib/weather/format`, `codes`, `sky` e `types`, nunca do índice, para não levar o `api.ts` para o navegador.
+
+## Céu em WebGL
+
+`lib/sky/shader.ts` desenha tudo em um fragment shader: gradiente, sol e lua, estrelas, nuvens (ruído fractal com sombreamento fake), chuva, neve, neblina e relâmpagos. `lib/sky/params.ts` define as cores e intensidades de cada clima; ao trocar de página, os parâmetros são interpolados com GSAP.
+
+Para manter leve:
+
+- renderiza em resolução reduzida (teto de 400 mil pixels) e a 30 quadros por segundo (24 em telas de toque);
+- pausa com a aba em segundo plano;
+- aparelhos com pouca memória/CPU ou economia de dados (`data-lite`, definido no script do layout) usam só o degradê em CSS;
+- com "reduzir movimento" ativo, desenha um quadro estático, sem chuva, neve ou relâmpagos.
+
+## Localização
+
+1. O script inline do layout já chama `getCurrentPosition` na home, antes da hidratação.
+2. Se a posição exata passar de 1,2 s, `/api/localizacao?ip=1` devolve uma posição aproximada pelo IP ([ipwho.is](https://ipwho.is)). Se a permissão for negada, o IP não é usado.
+3. O nome do lugar vem da [BigDataCloud](https://www.bigdatacloud.com), porque a Open-Meteo não faz geocodificação reversa.
+4. As coordenadas são arredondadas (cerca de 1 km) antes de qualquer consulta, e o servidor não guarda nada. O último lugar fica no `localStorage` do próprio aparelho.
+
+## Dados e cache
+
+As funções de `api.ts` usam `"use cache"` com validade de 10 minutos e cada chamada externa tem prazo máximo. Os horários da Open-Meteo vêm no fuso do lugar, sem offset, e o app lê hora e data direto da string para não converter pelo fuso do servidor.
+
+A página de previsão é guiada pela URL:
+
+```
+/clima?lat=-25.4284&lon=-49.2733&nome=Curitiba&regiao=Paraná&pais=Brasil&un=imperial
+```
+
+## Licença dos dados
+
+A Open-Meteo é gratuita para uso não comercial, com atribuição. O rodapé cita a fonte.
