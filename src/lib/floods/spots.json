@@ -1,0 +1,270 @@
+{
+ "AV NSRA DO O|AV ANTONIO MUNHOZ BONILHA": {
+  "latitude": -23.50392,
+  "longitude": -46.68471,
+  "precision": "crossing"
+ },
+ "AV ORDEM E PROGRESSO|R SAMARITA": {
+  "latitude": -23.51209,
+  "longitude": -46.66636,
+  "precision": "crossing"
+ },
+ "AV ANTONIO MUNHOZ BONILHA|AV NSRA DO O": {
+  "latitude": -23.50392,
+  "longitude": -46.68471,
+  "precision": "crossing"
+ },
+ "R DOMINGOS MARCHETTI|R MAEST GABRIEL MIGLIORI": {
+  "latitude": -23.50907,
+  "longitude": -46.68034,
+  "precision": "crossing"
+ },
+ "R MAEST GABRIEL MIGLIORI|R DOMINGOS MARCHETTI": {
+  "latitude": -23.50907,
+  "longitude": -46.68034,
+  "precision": "crossing"
+ },
+ "R CHICO PONTES|R CARANA": {
+  "latitude": -23.51012,
+  "longitude": -46.59591,
+  "precision": "crossing"
+ },
+ "R CEL MARQUES RIBEIRO|400": null,
+ "AV MOYSES ROYSEN|AV MORVAN DIAS DE FIGUEIREDO": {
+  "latitude": -23.51814,
+  "longitude": -46.61819,
+  "precision": "crossing"
+ },
+ "AV SANATORIO|AV EDU CHAVES": {
+  "latitude": -23.47267,
+  "longitude": -46.57148,
+  "precision": "crossing"
+ },
+ "AV MORVAN DIAS DE FIGUEIREDO|PTE PRES DUTRA": {
+  "latitude": -23.52951,
+  "longitude": -46.58892,
+  "precision": "reference"
+ },
+ "R JOSE BERNARDO PINTO|1164": {
+  "latitude": -23.51713,
+  "longitude": -46.6018,
+  "precision": "address"
+ },
+ "AV OTAVIANO ALVES DE LIMA|PTE ATTILIO FONTANA": {
+  "latitude": -23.51467,
+  "longitude": -46.72651,
+  "precision": "reference"
+ },
+ "AV MORVAN DIAS DE FIGUEIREDO|PTE DAS BANDEIRAS SEN ROMEU TUMA": {
+  "latitude": -23.51847,
+  "longitude": -46.62998,
+  "precision": "reference"
+ },
+ "AV PAULISTA|2421": {
+  "latitude": -23.55659,
+  "longitude": -46.66228,
+  "precision": "address"
+ },
+ "AV SANTOS DUMONT|600": null,
+ "R TEIXEIRA LEITE|R GLICERIO": {
+  "latitude": -23.55607,
+  "longitude": -46.62917,
+  "precision": "crossing"
+ },
+ "R GLICERIO|R S PAULO (LIBERDADE)": null,
+ "AV PRES CASTELO BRANCO|PTE DAS BANDEIRAS SEN ROMEU TUMA": {
+  "latitude": -23.51847,
+  "longitude": -46.62998,
+  "precision": "reference"
+ },
+ "R TEIXEIRA LEITE|R LEOPOLDO MIGUEZ": {
+  "latitude": -23.55671,
+  "longitude": -46.62832,
+  "precision": "crossing"
+ },
+ "AV DO ESTADO|AV MERCURIO": {
+  "latitude": -23.54129,
+  "longitude": -46.62846,
+  "precision": "crossing"
+ },
+ "R GAL JULIO MARCONDES SALGADO|AL NOTHMANN": {
+  "latitude": -23.5356,
+  "longitude": -46.65093,
+  "precision": "crossing"
+ },
+ "R PEDRO ALVARES CABRAL (BOM RETIRO)|R S CAETANO (BOM RETIRO)": {
+  "latitude": -23.53557,
+  "longitude": -46.62635,
+  "precision": "crossing"
+ },
+ "R DA CONSOLACAO|R JOAO GUIMARAES ROSA": {
+  "latitude": -23.54763,
+  "longitude": -46.64787,
+  "precision": "crossing"
+ },
+ "AV DR ABRAAO RIBEIRO|R BRA DE PORTO CARREIRO": null,
+ "R SERGIO TOMAS|R VISC DE TAUNAY (SANTA CECILIA)": {
+  "latitude": -23.52243,
+  "longitude": -46.64927,
+  "precision": "crossing"
+ },
+ "AV JULES RIMET|R SERGIO PAULO FREDDI": {
+  "latitude": -23.60201,
+  "longitude": -46.71858,
+  "precision": "crossing"
+ },
+ "PC ALFREDO GOMES|R HORACIO BANDIERI": {
+  "latitude": -23.60438,
+  "longitude": -46.71881,
+  "precision": "crossing"
+ },
+ "PC ALFREDO GOMES|R FLORIANO PEIXOTO SANTOS": {
+  "latitude": -23.60436,
+  "longitude": -46.71941,
+  "precision": "crossing"
+ },
+ "AV PDE LEBRET|AV JULES RIMET": {
+  "latitude": -23.60109,
+  "longitude": -46.71851,
+  "precision": "crossing"
+ },
+ "AV PROF FRANCISCO MORATO|4367": null,
+ "MARGINAL TIETE ASCB EXPRESSA|PTE ATTILIO FONTANA": {
+  "latitude": -23.51467,
+  "longitude": -46.72651,
+  "precision": "reference"
+ },
+ "AV MARQ DE SAO VICENTE|PC PASCOAL MARTINS": {
+  "latitude": -23.51912,
+  "longitude": -46.67459,
+  "precision": "reference"
+ },
+ "MARGINAL TIETE CBAS CENTRAL|PTE ATTILIO FONTANA": {
+  "latitude": -23.51467,
+  "longitude": -46.72651,
+  "precision": "reference"
+ },
+ "MARGINAL TIETE ASCB EXPRESSA|132904": null,
+ "PC PASCOAL MARTINS|AV MARQ DE SAO VICENTE": {
+  "latitude": -23.51957,
+  "longitude": -46.67417,
+  "precision": "crossing"
+ },
+ "AV POMPEIA|R PALESTRA ITALIA": {
+  "latitude": -23.52644,
+  "longitude": -46.68223,
+  "precision": "crossing"
+ },
+ "AV MARQ DE SAO VICENTE|AV THOMAS EDISON": {
+  "latitude": -23.52158,
+  "longitude": -46.66696,
+  "precision": "crossing"
+ },
+ "AV ANTARTICA|AV MARQ DE SAO VICENTE": {
+  "latitude": -23.52169,
+  "longitude": -46.66786,
+  "precision": "crossing"
+ },
+ "MARGINAL TIETE CBAS CENTRAL|1500": null,
+ "AV MARQ DE SAO VICENTE|R FRANCISCO LUIZ DE SOUZA JUNIOR": {
+  "latitude": -23.51571,
+  "longitude": -46.68816,
+  "precision": "crossing"
+ },
+ "PC JACOMO ZANELA|VD COMEN ELIAS NAGIB BREIM": {
+  "latitude": -23.51892,
+  "longitude": -46.70015,
+  "precision": "reference"
+ },
+ "AV MARQ DE SAO VICENTE|PC LUIZ CARLOS MESQUITA": {
+  "latitude": -23.52124,
+  "longitude": -46.66779,
+  "precision": "reference"
+ },
+ "AV MARQ DE SAO VICENTE|R JOSE GOMES FALCAO": {
+  "latitude": -23.52231,
+  "longitude": -46.66126,
+  "precision": "crossing"
+ },
+ "AV COMEN MARTINELLI|342": null,
+ "AV JAGUARE|1487": null,
+ "PC JACOMO ZANELA|AV ERMANO MARCHETTI": {
+  "latitude": -23.51594,
+  "longitude": -46.6984,
+  "precision": "crossing"
+ },
+ "MARGINAL PINHEIROS INTCB|PTE EUSEBIO MATOSO": {
+  "latitude": -23.5723,
+  "longitude": -46.70098,
+  "precision": "reference"
+ },
+ "AV STO AMARO|AV PROF VICENTE RAO": {
+  "latitude": -23.62649,
+  "longitude": -46.68739,
+  "precision": "crossing"
+ },
+ "AV STO AMARO|R ROQUE PETRELLA": {
+  "latitude": -23.62218,
+  "longitude": -46.68451,
+  "precision": "crossing"
+ },
+ "MARGINAL PINHEIROS INTCB|PTE ENG ARY TORRES": {
+  "latitude": -23.59448,
+  "longitude": -46.69355,
+  "precision": "reference"
+ },
+ "AV DAS NACOES UNIDAS|R GUARARAPES (ITAIM BIBI)": {
+  "latitude": -23.60307,
+  "longitude": -46.696,
+  "precision": "crossing"
+ },
+ "AV DAS NACOES UNIDAS|R FLORIDA": null,
+ "AV DR EDUARDO COTCHING|AV REG FEIJO": null,
+ "AVENIDA ESTANISLAU DE CAMPO|": null,
+ "RUA PROFESSOR ALEXANDRE MONAT|": null,
+ "AV ITAQUERA|8065": {
+  "latitude": -23.54139,
+  "longitude": -46.45747,
+  "precision": "address"
+ },
+ "AV PIRES DO RIO|4703": null,
+ "AV INACIO MONTEIRO|": null,
+ "TN DEP JOSE MENTOR G DE MELO NETTO|1": null,
+ "AV JOSE PINHEIROS BORGES|": null,
+ "RUA JOAQUIM MEIRA DE SIQUEIRA|321": null,
+ "RUA DR FRANCISCO MUNHOZ FILHO|673B": null,
+ "RUA BONFIM DA FEIRA10B|FAVELAJD MORENO": null,
+ "AV OSVALDO VALLE CORDEIRO|": null,
+ "MARGINAL TIETE CBAS EXPRESSA|PTE DA VILA GUILHERME C W O BAUMGART": {
+  "latitude": -23.508,
+  "longitude": -46.49881,
+  "precision": "reference"
+ },
+ "R MARIA DOMITILA|3": null,
+ "RUA NOSSA SENHORA APARECIDA|1": null,
+ "AV DOM HELDER CAMARA|10": null,
+ "RUA DR LUIS AIRES 1908|BAR DO CORINTHIANS": null,
+ "AVENIDA AIRTON PRETINI|": null,
+ "AV GIOVANNI GRONCHI|AV ALBERTO AUGUSTO ALVES": null,
+ "AV INTERLAGOS|R ENG ALLYRIO HUGUENEY DE MATTOS": {
+  "latitude": -23.66221,
+  "longitude": -46.6792,
+  "precision": "crossing"
+ },
+ "R PRES BATISTA PEREIRA|10": null,
+ "AV DR RICARDO JAFET|R VERGUEIRO": {
+  "latitude": -23.59264,
+  "longitude": -46.62058,
+  "precision": "crossing"
+ },
+ "R VERGUEIRO|AV DR RICARDO JAFET": {
+  "latitude": -23.5927,
+  "longitude": -46.61993,
+  "precision": "crossing"
+ },
+ "AV PEDRO ALVARES CABRAL|AV VINTE E TRES DE MAIO": {
+  "latitude": -23.5918,
+  "longitude": -46.65056,
+  "precision": "crossing"
+ }
+}

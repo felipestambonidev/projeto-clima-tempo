@@ -323,6 +323,44 @@ export async function getForecast(
   };
 }
 
+export interface RainOutlook {
+  /** Milímetros somados nas últimas 3 horas. */
+  recent: number;
+  /** Milímetros previstos hora a hora nas próximas 6 horas. */
+  nextHours: number[];
+  weatherCode: number;
+  isDay: boolean;
+}
+
+export async function getRainOutlook(latitude: number, longitude: number): Promise<RainOutlook> {
+  "use cache";
+  cacheLife(CACHE_PROFILE);
+
+  const url = new URL(FORECAST_URL);
+  url.search = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    current: "weather_code,is_day",
+    hourly: "precipitation",
+    past_hours: "3",
+    forecast_hours: "6",
+    timezone: "auto",
+  }).toString();
+
+  const data = await request<{
+    current: { weather_code: number; is_day: number };
+    hourly: { precipitation: Array<number | null> };
+  }>(url);
+
+  const rain = data.hourly.precipitation.map((mm) => mm ?? 0);
+  return {
+    recent: rain.slice(0, 3).reduce((sum, mm) => sum + mm, 0),
+    nextHours: rain.slice(3, 9),
+    weatherCode: data.current.weather_code,
+    isDay: data.current.is_day === 1,
+  };
+}
+
 interface CurrentOnlyResponse {
   current: { temperature_2m: number; weather_code: number; is_day: number };
 }

@@ -1,0 +1,18 @@
+name: Avisos de alagamento
+
+# Pede para o site conferir o CGE. Só roda depois de definir SITE_URL (variável)
+# e CRON_SECRET (segredo) no repositório. O GitHub pode atrasar alguns minutos.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error --max-time 60 -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/push/verificar"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
