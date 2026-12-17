@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { FloodWatcher } from "@/components/floods/FloodWatcher";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
 import { Sky } from "@/components/motion/Sky";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <FloodWatcher />
+        <SiteAnalytics />
       </body>
     </html>
   );

@@ -14,7 +14,8 @@ export function Footer() {
       </a>
       , atualizados a cada 10 minutos. Sua localização serve só para buscar o clima e não fica
       guardada no servidor: o último lugar é salvo apenas neste aparelho, para abrir mais rápido. Em
-      alagamentos, os endereços da rota são consultados em serviços do OpenStreetMap. Notícias: Agência Brasil e
+      alagamentos, os endereços da rota são consultados em serviços do OpenStreetMap. As visitas são contadas sem cookies pelo Vercel
+      Analytics. Notícias: Agência Brasil e
       Google Notícias.
     </footer>
   );
