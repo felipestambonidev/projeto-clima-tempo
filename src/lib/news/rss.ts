@@ -4,7 +4,11 @@ export interface NewsItem {
   source: string;
   /** ISO 8601. */
   publishedAt: string;
+  /** Só a Agência Brasil manda foto no feed. */
+  image?: string;
 }
+
+export const IMAGE_HOST = "https://imagens.ebc.com.br/";
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
@@ -34,6 +38,8 @@ export function parseFeed(xml: string, fallbackSource: string): NewsItem[] {
     if (title.endsWith(` - ${source}`)) title = title.slice(0, -source.length - 3);
 
     if (!title || !/^https?:\/\//.test(url) || Number.isNaN(date.getTime())) return [];
-    return [{ title, url, source, publishedAt: date.toISOString() }];
+    const photo = tag(item, "imagem-destaque");
+    const image = photo.startsWith(IMAGE_HOST) ? photo : undefined;
+    return [{ title, url, source, publishedAt: date.toISOString(), image }];
   });
 }

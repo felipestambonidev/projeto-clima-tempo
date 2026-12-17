@@ -35,7 +35,13 @@ export async function CityFloods({ name, latitude, longitude }: Props) {
         </p>
       )}
 
-      <NewsList items={news} empty="Nenhuma notícia de alagamento nos últimos 7 dias." />
+      {news?.length ? (
+        <NewsList items={news} />
+      ) : (
+        <p className="text-sm text-white/75">
+          {news ? "Nenhuma notícia de alagamento nos últimos 7 dias." : "Não consegui carregar as notícias agora."}
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
         <a
