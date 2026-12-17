@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import { FloodBanner } from "@/components/floods/FloodBanner";
+import { HomeFloods } from "@/components/floods/HomeFloods";
+import { HomeNews } from "@/components/news/HomeNews";
 import { Reveal } from "@/components/motion/Reveal";
 import { SetSky } from "@/components/motion/SetSky";
 import { CitySearch } from "@/components/search/CitySearch";
@@ -13,6 +16,10 @@ export default function HomePage({ searchParams }: { searchParams: SearchParams 
   return (
     <div className="space-y-14 sm:space-y-20">
       <SetSky sky={DEFAULT_SKY} />
+
+      <Suspense fallback={null}>
+        <FloodBanner />
+      </Suspense>
 
       <Reveal className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-6 lg:col-span-7">
@@ -51,6 +58,14 @@ export default function HomePage({ searchParams }: { searchParams: SearchParams 
           <Featured searchParams={searchParams} />
         </Suspense>
       </section>
+
+      <Suspense fallback={<div className="glass shimmer h-40 rounded-3xl" />}>
+        <HomeFloods />
+      </Suspense>
+
+      <Suspense fallback={<div className="glass shimmer h-80 rounded-3xl" />}>
+        <HomeNews />
+      </Suspense>
     </div>
   );
 }

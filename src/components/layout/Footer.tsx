@@ -12,8 +12,10 @@ export function Footer() {
       >
         {siteConfig.dataSource.name}
       </a>
-      , atualizados a cada 10 minutos. Sua localização serve só para buscar o clima: o servidor não
-      guarda nada, e o último lugar fica salvo apenas neste aparelho, para abrir mais rápido.
+      , atualizados a cada 10 minutos. Sua localização serve só para buscar o clima e não fica
+      guardada no servidor: o último lugar é salvo apenas neste aparelho, para abrir mais rápido. Em
+      alagamentos, os endereços da rota são consultados em serviços do OpenStreetMap. Notícias: Agência Brasil e
+      Google Notícias.
     </footer>
   );
 }

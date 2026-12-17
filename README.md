@@ -14,6 +14,10 @@ Os dados vêm da [Open-Meteo](https://open-meteo.com), que é gratuita e não ex
 - Vento, umidade, índice UV, pressão, chuva do dia, nascer e pôr do sol
 - Unidades métricas (°C, km/h) ou imperiais (°F, mph)
 - Painel com 12 cidades do mundo na home
+- Alagamentos em São Paulo: pontos registrados pelo CGE, risco pela chuva, mapa e rota que desvia
+- Aviso de novos alagamentos por zona, no navegador
+- Risco pela chuva e notícias de alagamento ao pesquisar uma cidade do Brasil
+- Notícias do Brasil e do mundo na home
 - Layout responsivo
 
 ## Stack
@@ -96,6 +100,47 @@ A página de previsão é guiada pela URL:
 ```
 /clima?lat=-25.4284&lon=-49.2733&nome=Curitiba&regiao=Paraná&pais=Brasil&un=imperial
 ```
+
+## Alagamentos
+
+A página `/alagamentos` cruza quatro serviços, todos sem chave:
+
+| O que | De onde |
+| --- | --- |
+| Pontos alagados | [CGE da Prefeitura de São Paulo](https://www.cgesp.org/v3/alagamentos.jsp) |
+| Chuva e risco | Open-Meteo |
+| Endereços e posição dos pontos | [Nominatim](https://nominatim.org) (OpenStreetMap) |
+| Rota | [Valhalla](https://valhalla1.openstreetmap.de), servidor público da FOSSGIS |
+
+Limites que vale conhecer:
+
+- O CGE não tem API. `lib/floods/parse.ts` lê o HTML da página e falha se o formato mudar, para nunca mostrar "nenhum ponto" por engano. Antes de usar em produção, confira os termos de uso ou peça autorização ao CGE.
+- O CGE informa rua e referência em texto. A posição no mapa é aproximada, e parte dos pontos fica só na lista.
+- O risco é uma estimativa pela chuva, não um aviso oficial.
+- Nominatim e Valhalla são gratuitos e de uso moderado. Com muito acesso, troque por um serviço próprio ou pago.
+
+Posições já conhecidas ficam em `lib/floods/spots.json`. Para incluir pontos de outros dias:
+
+```bash
+node scripts/localizar-pontos.mts 16/12/2026
+```
+
+(O script precisa de Node.js 24.)
+
+### Avisos com o site fechado
+
+Sem configuração, os avisos chegam só com o site aberto. Para chegarem com ele fechado:
+
+1. Copie `.env.example` para `.env.local` e preencha. As chaves saem de `npx web-push generate-vapid-keys`.
+2. Na Vercel, crie um Redis na Upstash e informe o endereço e o token.
+3. Faça algo chamar `/api/push/verificar` a cada poucos minutos. O workflow `.github/workflows/alertas.yml` faz isso quando `SITE_URL` e `CRON_SECRET` estão definidos no repositório.
+
+## Notícias
+
+- Brasil e mundo: feeds da [Agência Brasil](https://agenciabrasil.ebc.com.br), de reprodução livre com crédito.
+- Alagamentos por cidade: feed do Google Notícias, oferecido para uso pessoal e não comercial. Para uso comercial, troque por uma API de notícias com licença (`lib/news/feeds.ts`).
+
+O app mostra só título, veículo, data e o link para a matéria.
 
 ## Licença dos dados
 
