@@ -3,13 +3,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FloodBanner } from "@/components/floods/FloodBanner";
 import { Reveal } from "@/components/motion/Reveal";
 import { SetSky } from "@/components/motion/SetSky";
+import { CityFloods } from "@/components/news/CityFloods";
 import { CitySearch } from "@/components/search/CitySearch";
 import { CurrentWeather } from "@/components/weather/CurrentWeather";
 import { DailyForecast } from "@/components/weather/DailyForecast";
 import { HourlyForecast } from "@/components/weather/HourlyForecast";
 import { WeatherDetails } from "@/components/weather/WeatherDetails";
+import { isInSaoPaulo } from "@/lib/geo";
 import { first, parseCoordinate, parseUnits } from "@/lib/units";
 import { daylightFraction, describeLocation, getForecast, getSkyState } from "@/lib/weather";
 
@@ -72,10 +75,22 @@ export default async function ClimaPage({ searchParams }: { searchParams: Search
         </div>
       </div>
 
+      {isInSaoPaulo(place) && (
+        <Suspense fallback={null}>
+          <FloodBanner />
+        </Suspense>
+      )}
+
       <CurrentWeather forecast={forecast} locationLabel={label} />
       <WeatherDetails forecast={forecast} />
       <HourlyForecast hours={forecast.hourly} />
       <DailyForecast days={forecast.daily} />
+
+      {place.country === "Brasil" && (
+        <Suspense fallback={<div className="glass shimmer h-64 rounded-3xl" />}>
+          <CityFloods name={place.name} latitude={place.latitude} longitude={place.longitude} />
+        </Suspense>
+      )}
     </Reveal>
   );
 }
