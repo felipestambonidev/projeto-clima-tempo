@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { redis } from "../redis";
 import { getUpstash } from "./config";
 
 export interface Subscriber {
@@ -21,38 +22,26 @@ interface Store {
   markSent(ids: string[]): Promise<void>;
 }
 
-/** Redis pela API REST da Upstash, para hospedagem sem disco. */
-function upstashStore({ url, token }: { url: string; token: string }): Store {
-  async function command<T>(...args: string[]): Promise<T> {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: JSON.stringify(args),
-      cache: "no-store",
-    });
-    if (!response.ok) throw new Error(`Redis respondeu ${response.status}.`);
-    return ((await response.json()) as { result: T }).result;
-  }
-
+function upstashStore(): Store {
   return {
     async list() {
       // HGETALL devolve [campo, valor, campo, valor...]
-      const flat = await command<string[]>("HGETALL", SUBSCRIBERS);
+      const flat = await redis<string[]>("HGETALL", SUBSCRIBERS);
       return flat.filter((_, i) => i % 2 === 1).map((value) => JSON.parse(value) as Subscriber);
     },
     async save(subscriber) {
-      await command("HSET", SUBSCRIBERS, subscriber.endpoint, JSON.stringify(subscriber));
+      await redis("HSET", SUBSCRIBERS, subscriber.endpoint, JSON.stringify(subscriber));
     },
     async remove(endpoint) {
-      await command("HDEL", SUBSCRIBERS, endpoint);
+      await redis("HDEL", SUBSCRIBERS, endpoint);
     },
     async wasSent(ids) {
-      const result = await command<number[]>("SMISMEMBER", SENT, ...ids);
+      const result = await redis<number[]>("SMISMEMBER", SENT, ...ids);
       return result.map(Boolean);
     },
     async markSent(ids) {
-      await command("SADD", SENT, ...ids);
-      await command("EXPIRE", SENT, String(SENT_TTL_SECONDS));
+      await redis("SADD", SENT, ...ids);
+      await redis("EXPIRE", SENT, String(SENT_TTL_SECONDS));
     },
   };
 }
@@ -102,6 +91,5 @@ function fileStore(): Store {
 }
 
 export function getStore(): Store {
-  const upstash = getUpstash();
-  return upstash ? upstashStore(upstash) : fileStore();
+  return getUpstash() ? upstashStore() : fileStore();
 }

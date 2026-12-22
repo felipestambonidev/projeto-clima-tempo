@@ -11,6 +11,7 @@ import { CGE_URL, getFloodReport } from "@/lib/floods/report";
 import { estimateRisk } from "@/lib/floods/risk";
 import { SAO_PAULO } from "@/lib/geo";
 import { getPushPublicKey } from "@/lib/push/config";
+import { reportsEnabled } from "@/lib/reports/store";
 import { first } from "@/lib/units";
 import { DEFAULT_SKY, getRainOutlook, getSkyState } from "@/lib/weather";
 
@@ -83,7 +84,7 @@ export default async function AlagamentosPage({ searchParams }: { searchParams: 
       <FloodOverview report={report} risk={risk} />
 
       <div data-reveal>
-        <RoutePlanner key={date} date={date} isToday={isToday} />
+        <RoutePlanner key={date} date={date} isToday={isToday} reportsEnabled={reportsEnabled()} />
       </div>
 
       {report && (

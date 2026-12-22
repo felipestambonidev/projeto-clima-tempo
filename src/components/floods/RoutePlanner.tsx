@@ -4,12 +4,22 @@ import { ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { readableName } from "@/lib/floods/names";
 import type { LocatedFloodPoint } from "@/lib/floods/types";
-import { distance, type LatLon } from "@/lib/geo";
+import { distance, distanceToPath, type LatLon } from "@/lib/geo";
+import type { Report } from "@/lib/reports/types";
 import type { DetourResult } from "@/lib/routing/detour";
+import type { RouteRain } from "@/lib/routing/rain";
 import { AddressField, type ChosenPlace } from "./AddressField";
 import { FloodMap } from "./FloodMap";
+import { ReportForm } from "./ReportForm";
 
-type Plan = DetourResult & { unplaced: number };
+type Plan = DetourResult & { unplaced: number; rain: RouteRain[] | null };
+
+function rainText(rain: RouteRain[]): string {
+  const wet = rain.filter((r) => r.millimeters >= 0.2);
+  if (wet.length === 0) return "Sem chuva prevista no caminho.";
+  const worst = wet.reduce((a, b) => (b.millimeters > a.millimeters ? b : a));
+  return `Chuva prevista no caminho, mais forte perto do km ${Math.round(worst.kilometer)} (${worst.millimeters.toFixed(1).replace(".", ",")} mm por hora).`;
+}
 
 // Três pontos do trajeto forçam o Google Maps a seguir caminho parecido.
 function googleMapsUrl(from: ChosenPlace, to: ChosenPlace, path: [number, number][]) {
@@ -68,7 +78,15 @@ function summary(plan: Plan, from: LatLon, to: LatLon): { title: string; detail:
   };
 }
 
-export function RoutePlanner({ date, isToday }: { date: string; isToday: boolean }) {
+interface Props {
+  date: string;
+  isToday: boolean;
+  reportsEnabled: boolean;
+}
+
+export function RoutePlanner({ date, isToday, reportsEnabled }: Props) {
+  const [reports, setReports] = useState<Report[]>([]);
+  const [sent, setSent] = useState(0);
   const [points, setPoints] = useState<LocatedFloodPoint[]>([]);
   const [mapStatus, setMapStatus] = useState("Posicionando os alagamentos no mapa...");
   const [from, setFrom] = useState<ChosenPlace | null>(null);
@@ -103,6 +121,19 @@ export function RoutePlanner({ date, isToday }: { date: string; isToday: boolean
     };
   }, [date, isToday]);
 
+  // relatos de usuários só valem para o dia de hoje
+  useEffect(() => {
+    if (!isToday || !reportsEnabled) return;
+    const load = () =>
+      fetch("/api/relatos")
+        .then((response) => (response.ok ? response.json() : null))
+        .then((body) => body && setReports(body.reports))
+        .catch(() => {});
+    void load();
+    const timer = setInterval(load, 60 * 1000);
+    return () => clearInterval(timer);
+  }, [isToday, reportsEnabled, sent]);
+
   const key = from && to ? `${from.latitude},${from.longitude}>${to.latitude},${to.longitude}` : "";
 
   useEffect(() => {
@@ -131,6 +162,10 @@ export function RoutePlanner({ date, isToday }: { date: string; isToday: boolean
   const caution =
     plan &&
     streets(plan.caution.filter((c) => !plan.unavoidable.some((u) => u.street === c.street)));
+
+  const reported = route
+    ? reports.filter((r) => !r.passable && distanceToPath(r, route.path) <= 150).length
+    : 0;
 
   return (
     <section aria-labelledby="rota" className="glass space-y-4 rounded-3xl p-5 sm:p-6">
@@ -164,6 +199,13 @@ export function RoutePlanner({ date, isToday }: { date: string; isToday: boolean
               {plan.unplaced > 0 &&
                 ` ${plan.unplaced} pontos intransitáveis não puderam ser posicionados: confira a lista.`}
             </p>
+            {reported > 0 && (
+              <p className="mt-2 rounded-xl bg-purple-700/60 p-3 text-sm font-medium">
+                {reported === 1 ? "Há 1 relato" : `Há ${reported} relatos`} de usuário no caminho dizendo que
+                não dá para passar. Não confirmado, mas confira antes de sair.
+              </p>
+            )}
+            {plan.rain && <p className="mt-2 text-sm text-white/85">{rainText(plan.rain)}</p>}
             {info.safe && from && to && (
               <a
                 href={googleMapsUrl(from, to, route.path)}
@@ -189,13 +231,18 @@ export function RoutePlanner({ date, isToday }: { date: string; isToday: boolean
         from={from}
         to={to}
         path={route?.path}
+        reports={isToday ? reports : undefined}
         blockedPath={plan?.detour ? plan.direct.path : undefined}
       />
       <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/75">
         <span><i className="mr-1.5 inline-block size-2.5 rounded-full bg-red-600" />Intransitável</span>
         <span><i className="mr-1.5 inline-block size-2.5 rounded-full bg-amber-600" />Transitável</span>
+        {isToday && reportsEnabled && (
+          <span><i className="mr-1.5 inline-block size-2.5 rounded-full bg-purple-600" />Relato de usuário</span>
+        )}
         <span>{mapStatus}</span>
       </p>
+      {isToday && reportsEnabled && <ReportForm onSent={() => setSent((n) => n + 1)} />}
     </section>
   );
 }
