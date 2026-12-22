@@ -10,7 +10,7 @@ Os dados vêm da [Open-Meteo](https://open-meteo.com), que é gratuita e não ex
 
 - Localização do navegador, com posição aproximada pelo IP enquanto a exata não chega
 - Busca de cidades com sugestões e navegação por teclado
-- Clima atual, próximas 24 horas e próximos 7 dias
+- Clima atual, próximas 24 horas e próximos 15 dias
 - Vento, umidade, índice UV, pressão, chuva do dia, nascer e pôr do sol
 - Unidades métricas (°C, km/h) ou imperiais (°F, mph)
 - Painel com 12 cidades do mundo na home
@@ -18,6 +18,11 @@ Os dados vêm da [Open-Meteo](https://open-meteo.com), que é gratuita e não ex
 - Aviso de novos alagamentos por zona, no navegador
 - Risco pela chuva e notícias de alagamento ao pesquisar uma cidade do Brasil
 - Notícias do Brasil e do mundo na home
+- “Posso sair agora?”, comparação com ontem e avisos de chuva forte, calor e vento
+- Qualidade do ar e radar de chuva das últimas 2 horas
+- Confiança da previsão (ECMWF, GFS e ICON lado a lado) e placar do que foi previsto ontem
+- Cidades favoritas, com aviso no navegador, e instalação como app
+- Chuva prevista ao longo da rota e relatos de alagamento feitos por usuários
 - Layout responsivo
 
 ## Stack
@@ -134,6 +139,17 @@ Sem configuração, os avisos chegam só com o site aberto. Para chegarem com el
 1. Copie `.env.example` para `.env.local` e preencha. As chaves saem de `npx web-push generate-vapid-keys`.
 2. Na Vercel, crie um Redis na Upstash e informe o endereço e o token.
 3. Faça algo chamar `/api/push/verificar` a cada poucos minutos. O workflow `.github/workflows/alertas.yml` faz isso quando `SITE_URL` e `CRON_SECRET` estão definidos no repositório.
+
+## Previsão
+
+- Qualidade do ar, modelos e rodadas anteriores vêm das APIs da Open-Meteo (`lib/weather/extras.ts`).
+- As frases e avisos são calculados pelo app (`lib/weather/insights.ts`) e não são alertas oficiais.
+- “Registrado ontem” é a análise do modelo, não a medição de uma estação.
+- O radar é do [RainViewer](https://www.rainviewer.com): gratuito para uso pessoal, com zoom limitado e sem cobertura do Brasil inteiro.
+
+## Relatos de usuários
+
+Sem texto livre e sem foto: só a posição e se dá para passar. Somem em 2 horas, há um intervalo de 5 minutos por pessoa e a rota apenas avisa, sem tratar o relato como fato. Em desenvolvimento ficam em `.data/`; na Vercel precisam do Redis da Upstash (as mesmas variáveis dos avisos).
 
 ## Notícias
 

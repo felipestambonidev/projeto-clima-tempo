@@ -3,15 +3,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { FloodBanner } from "@/components/floods/FloodBanner";
 import { Reveal } from "@/components/motion/Reveal";
 import { SetSky } from "@/components/motion/SetSky";
 import { CityFloods } from "@/components/news/CityFloods";
 import { CitySearch } from "@/components/search/CitySearch";
+import { AirQualityCard } from "@/components/weather/AirQualityCard";
+import { Alerts } from "@/components/weather/Alerts";
+import { ConfidenceCard } from "@/components/weather/ConfidenceCard";
 import { CurrentWeather } from "@/components/weather/CurrentWeather";
 import { DailyForecast } from "@/components/weather/DailyForecast";
 import { HourlyForecast } from "@/components/weather/HourlyForecast";
+import { RadarCard } from "@/components/weather/RadarCard";
+import { RainNow } from "@/components/weather/RainNow";
 import { WeatherDetails } from "@/components/weather/WeatherDetails";
+import { YesterdayCheck } from "@/components/weather/YesterdayCheck";
 import { isInSaoPaulo } from "@/lib/geo";
 import { first, parseCoordinate, parseUnits } from "@/lib/units";
 import { daylightFraction, describeLocation, getForecast, getSkyState } from "@/lib/weather";
@@ -73,6 +80,15 @@ export default async function ClimaPage({ searchParams }: { searchParams: Search
             <CitySearch />
           </Suspense>
         </div>
+        <FavoriteButton
+          place={{
+            name: place.name,
+            region: place.region,
+            country: place.country,
+            latitude: place.latitude,
+            longitude: place.longitude,
+          }}
+        />
       </div>
 
       {isInSaoPaulo(place) && (
@@ -82,9 +98,29 @@ export default async function ClimaPage({ searchParams }: { searchParams: Search
       )}
 
       <CurrentWeather forecast={forecast} locationLabel={label} />
+      <Suspense fallback={<div className="glass shimmer h-24 rounded-3xl" />}>
+        <RainNow forecast={forecast} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Alerts forecast={forecast} />
+      </Suspense>
       <WeatherDetails forecast={forecast} />
       <HourlyForecast hours={forecast.hourly} />
       <DailyForecast days={forecast.daily} />
+
+      <Suspense fallback={<div className="glass shimmer h-56 rounded-3xl" />}>
+        <ConfidenceCard latitude={place.latitude} longitude={place.longitude} units={place.units} />
+      </Suspense>
+      <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-2">
+        <Suspense fallback={<div className="glass shimmer h-56 rounded-3xl" />}>
+          <AirQualityCard latitude={place.latitude} longitude={place.longitude} />
+        </Suspense>
+        <Suspense fallback={<div className="glass shimmer h-56 rounded-3xl" />}>
+          <YesterdayCheck latitude={place.latitude} longitude={place.longitude} units={place.units} />
+        </Suspense>
+      </div>
+
+      <RadarCard key={`${place.latitude},${place.longitude}`} latitude={place.latitude} longitude={place.longitude} />
 
       {place.country === "Brasil" && (
         <Suspense fallback={<div className="glass shimmer h-64 rounded-3xl" />}>

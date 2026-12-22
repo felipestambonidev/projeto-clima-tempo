@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { WeatherWatcher } from "@/components/favorites/WeatherWatcher";
 import { FloodWatcher } from "@/components/floods/FloodWatcher";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <FloodWatcher />
+        <WeatherWatcher />
         <SiteAnalytics />
       </body>
     </html>

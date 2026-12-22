@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { FavoriteCities } from "@/components/favorites/FavoriteCities";
 import { FloodBanner } from "@/components/floods/FloodBanner";
 import { HomeFloods } from "@/components/floods/HomeFloods";
 import { HomeNews } from "@/components/news/HomeNews";
@@ -31,7 +32,7 @@ export default function HomePage({ searchParams }: { searchParams: SearchParams 
           </h1>
           <p data-reveal className="max-w-lg text-pretty text-lg leading-relaxed text-white/80">
             Busque uma cidade, ou deixe o navegador dizer onde você está. Você vê a temperatura,
-            o vento, a chance de chuva e os próximos 7 dias.
+            o vento, a chance de chuva e os próximos 15 dias.
           </p>
           <div data-reveal className="max-w-xl pt-2">
             <Suspense fallback={<div className="glass h-[3.75rem] rounded-full" />}>
@@ -49,6 +50,8 @@ export default function HomePage({ searchParams }: { searchParams: SearchParams 
           </Suspense>
         </div>
       </Reveal>
+
+      <FavoriteCities />
 
       <section aria-labelledby="cidades" className="space-y-5">
         <h2 id="cidades" className="font-display text-2xl font-medium sm:text-3xl">
