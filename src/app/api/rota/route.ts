@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { parseReportDate } from "@/lib/floods/date";
+import { parseReportDate, todayInSaoPaulo } from "@/lib/floods/date";
 import { getFloodReport, getLocatedPoints } from "@/lib/floods/report";
 import { isInSaoPaulo, type LatLon } from "@/lib/geo";
 import { planDetour } from "@/lib/routing/detour";
+import { rainAlong } from "@/lib/routing/rain";
 import { findRoute, NoRouteError } from "@/lib/routing/valhalla";
 import { parseCoordinate } from "@/lib/units";
 
@@ -26,9 +27,9 @@ export async function GET(request: Request) {
     );
   }
 
+  const date = parseReportDate(params.get("data") ?? undefined);
   let points;
   try {
-    const date = parseReportDate(params.get("data") ?? undefined);
     points = await getLocatedPoints(await getFloodReport(date));
   } catch {
     return NextResponse.json(
@@ -40,7 +41,10 @@ export async function GET(request: Request) {
   try {
     const result = await planDetour(from, to, points, findRoute);
     const unplaced = points.filter((p) => !p.passable && !p.position).length;
-    return NextResponse.json({ ...result, unplaced });
+    // chuva só faz sentido para quem vai sair agora, não na simulação de outro dia
+    const rain =
+      date === todayInSaoPaulo() ? await rainAlong(result.detour ?? result.direct).catch(() => null) : null;
+    return NextResponse.json({ ...result, unplaced, rain });
   } catch (error) {
     const message =
       error instanceof NoRouteError ? error.message : "O serviço de rotas não respondeu. Tente de novo.";
