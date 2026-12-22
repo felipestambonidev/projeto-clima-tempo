@@ -30,6 +30,7 @@ export interface HourlyPoint {
   time: string;
   temperature: number;
   precipitationProbability: number;
+  precipitation: number;
   weatherCode: number;
   isDay: boolean;
 }

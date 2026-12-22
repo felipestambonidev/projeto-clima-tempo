@@ -8,18 +8,14 @@ import {
 } from "@/lib/weather";
 import { WeatherIcon } from "./WeatherIcon";
 
+const FIRST_DAYS = 7;
+
 export function DailyForecast({ days }: { days: DailyPoint[] }) {
   const weekMin = Math.min(...days.map((d) => d.temperatureMin));
   const weekMax = Math.max(...days.map((d) => d.temperatureMax));
   const range = Math.max(weekMax - weekMin, 1);
 
-  return (
-    <section data-reveal aria-labelledby="proximos-dias" className="glass rounded-[2rem] p-5 sm:p-7">
-      <h2 id="proximos-dias" className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
-        Próximos 7 dias
-      </h2>
-      <ul className="mt-3">
-        {days.map((day, i) => {
+  const row = (day: DailyPoint, i: number) => {
           const condition = getCondition(day.weatherCode, true);
           const left = ((day.temperatureMin - weekMin) / range) * 100;
           const width = ((day.temperatureMax - day.temperatureMin) / range) * 100;
@@ -55,8 +51,23 @@ export function DailyForecast({ days }: { days: DailyPoint[] }) {
               </span>
             </li>
           );
-        })}
-      </ul>
+  };
+
+  return (
+    <section data-reveal aria-labelledby="proximos-dias" className="glass rounded-[2rem] p-5 sm:p-7">
+      <h2 id="proximos-dias" className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
+        Próximos dias
+      </h2>
+      <ul className="mt-3">{days.slice(0, FIRST_DAYS).map(row)}</ul>
+      {days.length > FIRST_DAYS && (
+        <details className="group">
+          <summary className="min-h-11 cursor-pointer border-t border-white/10 pt-3 text-sm font-medium">
+            Ver até {days.length} dias
+          </summary>
+          <p className="pt-2 text-xs text-white/65">Depois de 7 dias a previsão erra bem mais.</p>
+          <ul>{days.slice(FIRST_DAYS).map((day, i) => row(day, i + FIRST_DAYS))}</ul>
+        </details>
+      )}
     </section>
   );
 }

@@ -205,6 +205,7 @@ interface ForecastResponse {
     time: string[];
     temperature_2m: number[];
     precipitation_probability: number[];
+    precipitation: number[];
     weather_code: number[];
     is_day: number[];
   };
@@ -250,6 +251,7 @@ export async function getForecast(
     hourly: [
       "temperature_2m",
       "precipitation_probability",
+      "precipitation",
       "weather_code",
       "is_day",
     ].join(","),
@@ -265,7 +267,7 @@ export async function getForecast(
       "sunset",
     ].join(","),
     timezone: "auto",
-    forecast_days: "7",
+    forecast_days: "15",
     ...unitParams(units),
   }).toString();
 
@@ -284,6 +286,7 @@ export async function getForecast(
       time,
       temperature: d.hourly.temperature_2m[start + i],
       precipitationProbability: d.hourly.precipitation_probability[start + i] ?? 0,
+      precipitation: d.hourly.precipitation[start + i] ?? 0,
       weatherCode: d.hourly.weather_code[start + i],
       isDay: d.hourly.is_day[start + i] === 1,
     }));
